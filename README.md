@@ -160,17 +160,10 @@ El sitio va en el tema oscuro del design system: `tokens.css` ya trae
 `"light"` vuelve al claro). `tokens.css` no se toca. Con el tema oscuro:
 
 - La barra usa el logo claro (`rcg-softrix-horizontal-inverse.png`).
-- El pie y la franja superior usan `--fondo-barra` (marino más profundo, en `global.css`),
-  porque en oscuro `--surface-inverse` es blanco.
-- El fondo 3D del hero pasa su velo a azul marino, las etiquetas a vidrio oscuro y las
+- El pie y la franja superior usan `--fondo-barra` (casi negro, en `global.css`), porque en
+  oscuro `--surface-inverse` es blanco.
+- El fondo 3D del hero pasa su velo a negro cálido, las etiquetas a vidrio oscuro y las
   partículas a mezcla aditiva con los tonos claros de cada familia.
-
-**Paleta de `/rc-group`.** `src/styles/tema-rcgroup.css` (cargado después de `tokens.css`)
-redefine los mismos tokens con la paleta de la página corporativa: azul marino `#0b1f3a`
-en el tema oscuro, esmeralda de marca y cian de foco, Manrope para titulares e Inter para
-el texto, botones en píldora. Los rellenos van en esmeralda 700 (`#047857`), no en el 600
-de `/rc-group`: con el 600 el texto blanco quedaba en 3.6:1. El papel del sello DGI y el
-terminal FYJ-F1 llevan los mismos colores escritos a mano en sus SVG.
 
 **Secciones alternas.** Debajo del hero (oscuro), las secciones se alternan clara y oscura
 en la portada y en las páginas de producto. Cada `<section>` lleva su `data-theme`
@@ -193,7 +186,7 @@ capturas enteras reducidas (a ese tamaño no se leen) sino un detalle de cada un
 
 - **Sello DGI** (`SelloDgi.astro`): la sección de facturación electrónica pone a la derecha
   una factura simulada que recibe el sello «Certificado por la DGI» con `bounce.out`, onda,
-  vibración y estado «Aprobado por la DGI». El sello va en la tinta de la marca (esmeralda); la factura es papel claro.
+  vibración y estado «Aprobado por la DGI». El sello es rojo RCG; la factura es papel claro.
 - **Terminal en 3D** (`EquipoFiscal.astro`): la sección Equipos gira el terminal FYJ-F1 en Y
   y lo desliza ligado al scroll (`scrub`). Sus características son **de ejemplo**.
 - **Servicios legales**: las tarjetas suben desde 50 px una a una (`stagger: 0.15`) con

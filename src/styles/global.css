@@ -44,7 +44,7 @@ html {
    superior son barras «invertidas» que aquí tienen que quedar más oscuras que la
    página, no blancas. Se resuelve con variables propias, sin tocar los tokens. */
 [data-theme="dark"] {
-  --fondo-barra: #071629;
+  --fondo-barra: #080505;
   --tinta-barra: var(--ink);
   --borde-barra: var(--border);
 }
