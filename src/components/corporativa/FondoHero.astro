@@ -1,4 +1,5 @@
 ---
+import { enMarca } from "@/data/marca";
 // Fondo 3D del hero (Three.js): un campo de partículas con profundidad que
 // ondula en 3D y, flotando sobre él, tres redes de puntos enlazados, una por
 // producto y cada una en su familia de color:
@@ -41,7 +42,7 @@ const productos = [
     productos.map((p) => (
       <a
         class:list={["fondo3d__chip", `fondo3d__chip--${p.pos}`]}
-        href={p.href}
+        href={enMarca(Astro.url, p.href)}
         data-chip={p.id}
         data-familia={p.familia}
       >

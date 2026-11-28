@@ -26,11 +26,12 @@ src/
   layouts/Base.astro       <head> con Google Fonts, TopBar + Navbar + MobileMenu + slot + Footer
   components/              Button, Badge, ProductCard, FeatureCard, Input, Navbar, Hero,
                            TopBar, MobileMenu, DemoForm, Footer, CtaFranja, Icon
-  pages/index.astro                 ← screens/inicio.html + inicio-movil.html
-  pages/softrix/facturacion.astro   ← screens/softrix-facturacion.html
-  pages/softrix/rrhh.astro          ← screens/softrix-rrhh.html
-  pages/softrix/smartgate.astro     ← screens/smartgate-control.html
-  data/nav.ts, data/productos.ts, data/contacto.ts
+  components/paginas/PaginaInicio.astro       ← screens/inicio.html + inicio-movil.html
+  components/paginas/PaginaFacturacion.astro  ← screens/softrix-facturacion.html
+  components/paginas/PaginaRrhh.astro         ← screens/softrix-rrhh.html
+  components/paginas/PaginaSmartgate.astro    ← screens/smartgate-control.html
+  pages/                   rutas de tres líneas: /, /softrix/*, /rc-group, /rc-group/*
+  data/nav.ts, data/productos.ts, data/contacto.ts, data/marca.ts
 api/index.ts               stub Elysia: POST /api/demo
 public/logos/, public/screenshots/
 ```
@@ -191,7 +192,7 @@ capturas enteras reducidas (a ese tamaño no se leen) sino un detalle de cada un
   y lo desliza ligado al scroll (`scrub`). Sus características son **de ejemplo**.
 - **Servicios legales**: las tarjetas suben desde 50 px una a una (`stagger: 0.15`) con
   `data-revelar-grupo="amplio"`.
-- Los contadores de `/rc-group` no se trajeron: no hay cifras reales que publicar.
+- Los contadores de la antigua `/rc-group` no se trajeron: no hay cifras reales que publicar.
 
 ## Hero de la portada: el fondo 3D de `/rc-group`
 
@@ -203,22 +204,31 @@ es opaco (`.hero-3d`) para que la retícula de la página no se mezcle con el ca
 partículas. La vitrina de capturas que rotaba ahí se retiró; las capturas siguen en las
 páginas de producto.
 
-## Landing corporativa `/rc-group` (cinco animaciones GSAP)
+## Dos marcas, un contenido: `/` y `/rc-group`
 
-Página independiente del design system RCG Softrix, con paleta azul marino +
-esmeralda/cian: `src/pages/rc-group.astro`, layout `src/layouts/Corporativa.astro` y
-secciones en `src/components/corporativa/`. Cada sección trae su markup, su CSS y su
-`<script>` con GSAP (`gsap.registerPlugin(ScrollTrigger)` donde hace falta):
+El sitio se publica dos veces con el mismo contenido. Cada página vive una sola vez en
+`src/components/paginas/` (`PaginaInicio`, `PaginaFacturacion`, `PaginaRrhh`,
+`PaginaSmartgate`, `PaginaAcceso`) y dos rutas de tres líneas la montan:
 
-| Sección | Animación |
+| RCG Softrix | RC Group |
 |---|---|
-| `HeroCascada` | Timeline con `ease: "power4.out"`: eyebrow, título, subtítulo, los dos botones y el panel |
-| `EquipoPos` | El terminal FYJ-F1 gira en Y y se desliza de izquierda a derecha ligado al scroll (`scrub: true`) |
-| `SelloDigital` | El sello «Certificado por la DGI» cae sobre el PDF simulado con `ease: "bounce.out"`; al impacto, onda, vibración y estado «Aprobado» |
-| `ServiciosGrid` | Tarjetas Legal · Tributario · Contable · Licencias fiscales desde `y: 50` con `stagger: 0.15` |
-| `Metricas` | Contadores de 0 al valor en 2 s con `snap: { textContent: 1 }` |
+| `/` | `/rc-group` |
+| `/softrix/facturacion`, `/softrix/rrhh`, `/softrix/smartgate` | `/rc-group/facturacion`, `/rc-group/rrhh`, `/rc-group/smartgate` |
+| `/iniciar-sesion` | `/rc-group/iniciar-sesion` |
 
-**Fondo 3D del hero** (`FondoHero.astro`, Three.js; lo usan la portada y `/rc-group`):
+La marca la decide la ruta (`marcaDe`, `src/data/marca.ts`). `Base.astro` pone
+`data-marca` en `<html>` y, para RC Group: tema claro, Manrope e Inter, la barra
+`NavRcGroup` y el pie `PieRcGroup` (los de la página corporativa). `src/styles/tema-rcgroup.css`
+redefine los tokens bajo `[data-marca="rcgroup"]`: azul marino, esmeralda (rellenos en el
+700, `#047857`, para que el texto blanco pase 4.5:1) y cian, botones en píldora y la raya
+del eyebrow; las secciones «oscuras» de la alternancia van en el gris azulado `#f5f8fb`, y
+las bandas con fondo propio (Gobierno, Distribuidores, el hero de producto) en marino. El
+terminal FYJ-F1 y el papel del sello DGI toman sus colores de variables que esa hoja cambia.
+Todo enlace interno de las páginas pasa por `enMarca(Astro.url, href)`: desde `/rc-group`,
+`/softrix/x` lleva a `/rc-group/x` y `/#demo` a `/rc-group#demo`. Un enlace nuevo también.
+El formulario de demo es el mismo (`POST /api/demo`), con el interés en `?interes=`.
+
+**Fondo 3D del hero** (`FondoHero.astro`, Three.js; lo usa el hero de la portada en las dos marcas):
 cubre toda la sección. Un campo de partículas con profundidad que ondula en 3D y, flotando
 sobre él, tres redes de puntos enlazados, una por producto y cada una en su familia de
 color: Softrix Facturación en rojos, Softrix RRHH en verdes y SmartGate Control en azules,
@@ -236,14 +246,8 @@ previsualiza. Three.js se carga en un chunk aparte y solo cuando el navegador es
 movimiento» se pinta un solo cuadro quieto; se pausa fuera de pantalla y con la pestaña
 oculta.
 
-**Anti-FOUC**: los elementos que GSAP anima llevan la clase `g-oculto`; el `<head>` añade
-`g-anima` al `<html>` (solo con JavaScript y sin «reducir movimiento») y `.g-anima .g-oculto`
-los esconde. Cada script fija el estado inicial en línea, quita la clase y anima; al final
-limpia los estilos. Sin JavaScript o con movimiento reducido todo se ve de inmediato.
-
-⚠ Las cifras de `Metricas` y las características del FYJ-F1 son **de ejemplo**: el handoff
-pide no publicar contadores sin números reales. La ilustración del equipo es un SVG propio;
-una foto real entra por el slot `foto` de `EquipoPos`.
+⚠ Las características del FYJ-F1 son **de ejemplo**. La ilustración del equipo es un SVG
+propio; una foto real entra por el slot `foto` de `EquipoFiscal`.
 
 ## Propuesta «Suite» `/propuesta`
 

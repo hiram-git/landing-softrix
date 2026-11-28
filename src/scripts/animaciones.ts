@@ -14,11 +14,11 @@ const raiz = document.documentElement;
 /** Lo que el <head> escondió para revelarlo (ver Base.astro). */
 const REVELAR = "[data-revelar], [data-revelar-grupo] > *";
 
-/** Alto de la barra fija que se ve (Navbar en escritorio, MobileMenu en móvil). */
+/** Alto de la barra fija que se ve (Navbar en escritorio, MobileMenu en móvil, NavRcGroup). */
 function alturaCabecera() {
-  const barra = [...document.querySelectorAll<HTMLElement>(".sx-nav, .movil__barra")].find(
-    (n) => n.offsetParent !== null,
-  );
+  const barra = [
+    ...document.querySelectorAll<HTMLElement>(".sx-nav, .movil__barra, .nav-rcg"),
+  ].find((n) => n.offsetParent !== null);
   return barra?.offsetHeight ?? 0;
 }
 

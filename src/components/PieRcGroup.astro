@@ -1,0 +1,69 @@
+---
+// Pie de RC Group (/rc-group…): el de su página corporativa.
+import { contacto } from "@/data/contacto";
+import Button from "./Button.astro";
+---
+
+<footer class="pie-rcg">
+  <div class="pie-rcg__fila">
+    <div>
+      <div class="pie-rcg__marca">RC Group Panamá</div>
+      <p class="pie-rcg__texto">
+        {contacto.direccion} · {contacto.oficina} · WhatsApp {contacto.whatsappVisible} · {contacto.correo}
+      </p>
+      <p class="pie-rcg__texto">{contacto.horario}</p>
+    </div>
+    <div class="pie-rcg__acciones">
+      <Button variant="whatsapp" href={contacto.whatsapp}>Escribir por WhatsApp</Button>
+      <Button variant="secondary-inverse" href={`mailto:${contacto.correo}`}>Enviar correo</Button>
+    </div>
+  </div>
+  <div class="pie-rcg__legal">© {new Date().getFullYear()} RC Group · Panamá</div>
+</footer>
+
+<style>
+  .pie-rcg {
+    padding: 56px var(--space-6) var(--space-8);
+    background: #0b1f3a;
+    color: #fff;
+  }
+  .pie-rcg__fila,
+  .pie-rcg__legal {
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+  .pie-rcg__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-12);
+  }
+  .pie-rcg__marca {
+    margin-bottom: 14px;
+    font: 800 22px/1 var(--font-display);
+  }
+  .pie-rcg__texto {
+    max-width: 60ch;
+    margin: 0;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .pie-rcg__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .pie-rcg__legal {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.66);
+  }
+  @media (max-width: 599.98px) {
+    .pie-rcg {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>
