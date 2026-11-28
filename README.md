@@ -221,8 +221,9 @@ La marca la decide la ruta (`marcaDe`, `src/data/marca.ts`). `Base.astro` pone
 `NavRcGroup` y el pie `PieRcGroup` (los de la página corporativa). `src/styles/tema-rcgroup.css`
 redefine los tokens bajo `[data-marca="rcgroup"]`: azul marino, esmeralda (rellenos en el
 700, `#047857`, para que el texto blanco pase 4.5:1) y cian, botones en píldora y la raya
-del eyebrow; las secciones «oscuras» de la alternancia van en el gris azulado `#f5f8fb`, y
-las bandas con fondo propio (Gobierno, Distribuidores, el hero de producto) en marino. El
+del eyebrow. Es minimalista: todas las secciones en blanco, separadas por un filete; las
+bandas con fondo propio (Gobierno, Distribuidores, el hero de producto) en marino; sin el
+campo de puntos animado detrás de la página y con las esferas del hero al 45 %. El
 terminal FYJ-F1 y el papel del sello DGI toman sus colores de variables que esa hoja cambia.
 Todo enlace interno de las páginas pasa por `enMarca(Astro.url, href)`: desde `/rc-group`,
 `/softrix/x` lleva a `/rc-group/x` y `/#demo` a `/rc-group#demo`. Un enlace nuevo también.

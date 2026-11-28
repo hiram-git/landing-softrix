@@ -77,7 +77,8 @@ const logo =
   </head>
   <body class="sx-root">
     <a class="saltar" href="#contenido">Saltar al contenido</a>
-    <FondoInteractivo modo="pagina" tono="claro" />
+    {/* RC Group es minimalista: sin el campo de puntos animado detrás de la página. */}
+    {marca !== "rcgroup" && <FondoInteractivo modo="pagina" tono="claro" />}
     {
       marca === "rcgroup" ? (
         <NavRcGroup />

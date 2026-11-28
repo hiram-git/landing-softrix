@@ -6,7 +6,7 @@
 
 [data-marca="rcgroup"],
 [data-marca="rcgroup"] [data-theme="light"],
-/* RC Group es clara: las secciones «oscuras» de la alternancia van en su gris azulado. */
+/* RC Group es minimalista y blanca: las secciones «oscuras» de la alternancia también. */
 [data-marca="rcgroup"] [data-theme="dark"] {
   --surface-000: #ffffff;
   --surface-100: #f5f8fb;
@@ -34,14 +34,26 @@
   --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
 }
-[data-marca="rcgroup"] [data-theme="dark"] {
-  --surface-000: #f5f8fb;
-  --surface-100: #ffffff;
-}
-/* :where() deja ganar a las bandas que pintan su propio fondo (distribuidores). */
+/* Entre dos secciones blancas, un filete. :where() deja ganar a las bandas que pintan
+   su propio fondo (distribuidores). */
 html[data-marca="rcgroup"] :where(section[data-theme="dark"]) {
   background: var(--surface-000);
+  border-block: 1px solid var(--border);
   color-scheme: light;
+}
+
+/* Hero: el resplandor apenas insinuado y las esferas tenues detrás del texto. */
+html[data-marca="rcgroup"] .sx-hero.hero-3d:not(.sx-hero--dark) {
+  background:
+    radial-gradient(
+      55% 60% at 80% 40%,
+      color-mix(in srgb, var(--info) 5%, transparent),
+      transparent 70%
+    ),
+    var(--surface-000);
+}
+html[data-marca="rcgroup"] .fondo3d[data-lista] .fondo3d__canvas {
+  opacity: 0.45;
 }
 
 /* Botones en píldora y eyebrow con la raya esmeralda-cian, como en /rc-group. */
