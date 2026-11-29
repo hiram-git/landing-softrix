@@ -1,6 +1,6 @@
 ---
 // Barra de RC Group (/rc-group…): la de su página corporativa, con las secciones
-// de la portada. Bajo 860 px quedan la marca y el botón, como en /rc-group.
+// de la portada. Bajo 1024 px quedan el logo y el botón.
 import { RAIZ_RCGROUP } from "@/data/marca";
 import Button from "./Button.astro";
 
@@ -16,8 +16,10 @@ const enlaces = [
 <header class="nav-rcg">
   <div class="nav-rcg__fila">
     <a class="nav-rcg__marca" href={RAIZ_RCGROUP} aria-label="RC Group Panamá, inicio">
-      <span class="nav-rcg__punto" aria-hidden="true"></span>
-      RC Group
+      <picture>
+        <source media="(max-width: 379.98px)" srcset="/logos/rcg-mark.png" width="400" height="325" />
+        <img src="/logos/rcg-softrix-horizontal.webp" alt="" width="480" height="67" />
+      </picture>
     </a>
     <nav class="nav-rcg__enlaces" aria-label="Secciones">
       {enlaces.map((e) => <a href={e.href}>{e.label}</a>)}
@@ -46,21 +48,16 @@ const enlaces = [
     margin: 0 auto;
     padding: 0 var(--space-6);
   }
+  /* Logotipo horizontal claro: 32 px de alto en la barra (logos-README), 24 en el celular y,
+     donde no cabe, la «R» sola. */
   .nav-rcg__marca {
+    flex: none;
     display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font: 800 19px/1 var(--font-display);
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-decoration: none;
   }
-  .nav-rcg__punto {
-    width: 12px;
-    height: 12px;
-    border-radius: 4px;
-    background: linear-gradient(135deg, #10b981, #06b6d4);
-    box-shadow: 0 0 0 4px var(--brand-soft);
+  .nav-rcg__marca img {
+    display: block;
+    width: auto;
+    height: 32px;
   }
   .nav-rcg__enlaces {
     display: flex;
@@ -76,7 +73,7 @@ const enlaces = [
   .nav-rcg__enlaces a:hover {
     color: var(--ink);
   }
-  @media (max-width: 959.98px) {
+  @media (max-width: 1023.98px) {
     .nav-rcg__enlaces {
       display: none;
     }
@@ -87,6 +84,14 @@ const enlaces = [
   @media (max-width: 599.98px) {
     .nav-rcg__fila {
       padding: 0 var(--space-4);
+    }
+    .nav-rcg__marca img {
+      height: 24px;
+    }
+  }
+  @media (max-width: 379.98px) {
+    .nav-rcg__marca img {
+      height: 28px;
     }
   }
 </style>
