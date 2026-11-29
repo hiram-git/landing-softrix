@@ -1,0 +1,92 @@
+---
+// Barra de RC Group (/rc-group…): la de su página corporativa, con las secciones
+// de la portada. Bajo 860 px quedan la marca y el botón, como en /rc-group.
+import { RAIZ_RCGROUP } from "@/data/marca";
+import Button from "./Button.astro";
+
+const enlaces = [
+  { label: "Sistemas", href: `${RAIZ_RCGROUP}#softrix` },
+  { label: "Facturación electrónica", href: `${RAIZ_RCGROUP}#facturacion-electronica` },
+  { label: "Equipos", href: `${RAIZ_RCGROUP}#equipos` },
+  { label: "Servicios", href: `${RAIZ_RCGROUP}#legal` },
+  { label: "Contacto", href: `${RAIZ_RCGROUP}#demo` },
+];
+---
+
+<header class="nav-rcg">
+  <div class="nav-rcg__fila">
+    <a class="nav-rcg__marca" href={RAIZ_RCGROUP} aria-label="RC Group Panamá, inicio">
+      <span class="nav-rcg__punto" aria-hidden="true"></span>
+      RC Group
+    </a>
+    <nav class="nav-rcg__enlaces" aria-label="Secciones">
+      {enlaces.map((e) => <a href={e.href}>{e.label}</a>)}
+      <a href={`${RAIZ_RCGROUP}/iniciar-sesion`}>Iniciar sesión</a>
+    </nav>
+    <Button variant="primary" href={`${RAIZ_RCGROUP}#demo`}>Solicitar demo</Button>
+  </div>
+</header>
+
+<style>
+  .nav-rcg {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-rcg__fila {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    max-width: var(--container);
+    height: 72px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+  .nav-rcg__marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 800 19px/1 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-rcg__punto {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    box-shadow: 0 0 0 4px var(--brand-soft);
+  }
+  .nav-rcg__enlaces {
+    display: flex;
+    gap: var(--space-6);
+    margin-left: auto;
+  }
+  .nav-rcg__enlaces a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .nav-rcg__enlaces a:hover {
+    color: var(--ink);
+  }
+  @media (max-width: 959.98px) {
+    .nav-rcg__enlaces {
+      display: none;
+    }
+    .nav-rcg__fila > :global(.sx-btn) {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 599.98px) {
+    .nav-rcg__fila {
+      padding: 0 var(--space-4);
+    }
+  }
+</style>

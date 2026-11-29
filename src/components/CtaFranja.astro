@@ -1,4 +1,5 @@
 ---
+import { enMarca } from "@/data/marca";
 import { contacto, type Interes } from "@/data/contacto";
 import Button from "./Button.astro";
 
@@ -12,7 +13,7 @@ interface Props {
   interes?: Interes;
 }
 const { title, apoyo = "Demo guiada de 30 minutos. Sin tarjeta.", tema, interes } = Astro.props;
-const destino = interes ? `/?interes=${encodeURIComponent(interes)}#demo` : "/#demo";
+const destino = enMarca(Astro.url, interes ? `/?interes=${encodeURIComponent(interes)}#demo` : "/#demo");
 ---
 
 <section class="seccion--cta" data-theme={tema} aria-label="Solicitar demo">

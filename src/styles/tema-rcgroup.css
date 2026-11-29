@@ -1,11 +1,13 @@
-/* Paleta de /rc-group (azul marino + esmeralda/cian, Manrope + Inter) sobre el
-   design system. tokens.css no se toca: aquí se redefinen sus mismos tokens y todo
-   componente los hereda. Va después de tokens.css y components.css en Base.astro.
-   El esmeralda de los rellenos es el 700 (#047857): con el 600 de /rc-group el
-   texto blanco quedaba en 3.6:1. */
+/* Marca RC Group (/rc-group…, Base pone data-marca="rcgroup"): la paleta de su página
+   corporativa (azul marino, esmeralda y cian; Manrope e Inter) sobre los tokens del
+   design system, que tokens.css define y aquí solo se redefinen. Va después de
+   global.css y fuera de esas páginas no aplica. El esmeralda de los rellenos es el 700
+   (#047857): con el 600 de la página corporativa el texto blanco quedaba en 3.6:1. */
 
-:root,
-[data-theme="light"] {
+[data-marca="rcgroup"],
+[data-marca="rcgroup"] [data-theme="light"],
+/* RC Group es minimalista y blanca: las secciones «oscuras» de la alternancia también. */
+[data-marca="rcgroup"] [data-theme="dark"] {
   --surface-000: #ffffff;
   --surface-100: #f5f8fb;
   --surface-200: #e9eef4;
@@ -22,43 +24,74 @@
   --brand-soft: #ecfdf5;
   --on-brand: #ffffff;
   --on-brand-muted: #c7d2e0;
+  --success: #047857;
+  --success-soft: #ecfdf5;
   --info: #0e7490;
   --info-soft: #ecfeff;
   --focus: #0e7490;
   --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.08);
   --shadow-md: 0 10px 30px -12px rgba(11, 31, 58, 0.22);
-}
-
-[data-theme="dark"] {
-  --surface-000: #0b1f3a;
-  --surface-100: #102a4c;
-  --surface-200: #16305a;
-  --surface-inverse: #ffffff;
-  --ink: #f1f5f9;
-  --ink-muted: #a9b8cc;
-  --ink-inverse: #0b1f3a;
-  --border: #1e3a64;
-  --border-strong: #6b82a3;
-  --brand: #047857;
-  --brand-strong: #065f46;
-  --brand-deep: #071629;
-  --brand-text: #34d399;
-  --brand-soft: #0f3a3f;
-  --on-brand: #ffffff;
-  --on-brand-muted: #c7d2e0;
-  --info: #22d3ee;
-  --info-soft: #0c3345;
-  --focus: #22d3ee;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-}
-
-:root {
   --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
 }
+/* Entre dos secciones blancas, un filete. :where() deja ganar a las bandas que pintan
+   su propio fondo (distribuidores). */
+html[data-marca="rcgroup"] :where(section[data-theme="dark"]) {
+  background: var(--surface-000);
+  border-block: 1px solid var(--border);
+  color-scheme: light;
+}
 
-/* Botones en píldora, como los de /rc-group. */
-.sx-btn {
+/* Hero: el resplandor apenas insinuado y las esferas tenues detrás del texto. */
+html[data-marca="rcgroup"] .sx-hero.hero-3d:not(.sx-hero--dark) {
+  background:
+    radial-gradient(
+      55% 60% at 80% 40%,
+      color-mix(in srgb, var(--info) 5%, transparent),
+      transparent 70%
+    ),
+    var(--surface-000);
+}
+html[data-marca="rcgroup"] .fondo3d[data-lista] .fondo3d__canvas {
+  opacity: 0.45;
+}
+
+/* Botones en píldora y eyebrow con la raya esmeralda-cian, como en /rc-group. */
+[data-marca="rcgroup"] .sx-btn {
   border-radius: var(--radius-pill);
+}
+[data-marca="rcgroup"] .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+[data-marca="rcgroup"] .eyebrow::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+}
+
+/* Terminal FYJ-F1 en azul marino y papel del sello DGI en la tinta corporativa. */
+html[data-marca="rcgroup"] .equipo__svg {
+  --eq-cuerpo-1: #1b3a66;
+  --eq-cuerpo-2: #0b1f3a;
+  --eq-canto: #22406e;
+  --eq-ranura: #061427;
+  --eq-tinta: #0b1f3a;
+  --eq-raya: #cbd5e1;
+  --eq-tecla: #17325a;
+  --eq-tecla-borde: #22406e;
+  --eq-rotulo: #9fb3c8;
+}
+html[data-marca="rcgroup"] .doc {
+  --papel-2: #f5f8fb;
+  --tinta: #0b1f3a;
+  --tinta-2: #52627a;
+  --raya: #e2e8f0;
+}
+html[data-marca="rcgroup"] .doc__pdf {
+  background: #0b1f3a;
 }

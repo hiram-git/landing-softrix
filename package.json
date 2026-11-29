@@ -16,7 +16,8 @@
     "start": "bun api/index.ts",
     "correo:probar": "bun api/probar-correo.ts",
     "check": "astro check",
-    "lint": "biome check ."
+    "lint": "biome check .",
+    "test": "bun test src"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

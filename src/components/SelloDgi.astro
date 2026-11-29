@@ -28,7 +28,7 @@ const qr = [
 ];
 ---
 
-<section class="seccion sello" data-theme={tema} aria-labelledby="fe-titulo" data-sello-dgi>
+<section id="facturacion-electronica" class="seccion sello" data-theme={tema} aria-labelledby="fe-titulo" data-sello-dgi>
   <div class="contenedor sello__rejilla">
     <div class="sello__texto">
       <div class="encabezado" data-revelar>
@@ -92,12 +92,12 @@ const qr = [
             </defs>
             <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6" />
             <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="2" />
-            <text font-family="Manrope, sans-serif" font-size="15.5" font-weight="700" letter-spacing="1.5" fill="currentColor">
+            <text style="font-family: var(--font-display)" font-size="15.5" font-weight="700" letter-spacing="1.5" fill="currentColor">
               <textPath href="#sello-arco" startOffset="50%" text-anchor="middle">CERTIFICADO POR LA DGI</textPath>
             </text>
             <path d="M70 104 l18 18 l42 -46" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="100" y="152" text-anchor="middle" font-family="Manrope, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="currentColor">APROBADO</text>
-            <text x="100" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" letter-spacing="3" fill="currentColor">PANAMÁ</text>
+            <text x="100" y="152" text-anchor="middle" style="font-family: var(--font-display)" font-size="17" font-weight="700" letter-spacing="2" fill="currentColor">APROBADO</text>
+            <text x="100" y="170" text-anchor="middle" style="font-family: var(--font-sans)" font-size="9" font-weight="600" letter-spacing="3" fill="currentColor">PANAMÁ</text>
           </svg>
         </div>
       </div>
@@ -134,10 +134,10 @@ const qr = [
   /* El documento es papel: paleta clara propia, también en el tema oscuro. */
   .doc {
     --papel: #ffffff;
-    --papel-2: #f5f8fb;
-    --tinta: #0b1f3a;
-    --tinta-2: #52627a;
-    --raya: #e2e8f0;
+    --papel-2: #f7f5f5;
+    --tinta: #1a1414;
+    --tinta-2: #5e5454;
+    --raya: #ece6e6;
     position: relative;
     width: min(100%, 400px);
     background: var(--papel);
@@ -168,7 +168,7 @@ const qr = [
   .doc__pdf {
     padding: 3px 7px;
     border-radius: 6px;
-    background: #0b1f3a;
+    background: #e5231a;
     color: #fff;
     font-weight: 600;
     font-size: 11px;
@@ -267,7 +267,7 @@ const qr = [
     color: #1d7a45;
   }
 
-  /* El sello: tinta de la marca, inclinado, sobre la esquina baja del documento y por debajo del total. */
+  /* El sello: tinta roja RCG, inclinado, sobre la esquina baja del documento y por debajo del total. */
   .stamp {
     position: absolute;
     right: -36px;
@@ -278,11 +278,6 @@ const qr = [
     mix-blend-mode: multiply;
     rotate: -12deg;
     pointer-events: none;
-  }
-  /* Sobre el azul marino, «multiply» oscurece lo que sale del papel: tinta plana y más clara. */
-  :global([data-theme="dark"]) .stamp {
-    color: #10b981;
-    mix-blend-mode: normal;
   }
   .stamp svg {
     width: 100%;
