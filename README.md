@@ -218,7 +218,8 @@ El sitio se publica dos veces con el mismo contenido. Cada página vive una sola
 
 La marca la decide la ruta (`marcaDe`, `src/data/marca.ts`). `Base.astro` pone
 `data-marca` en `<html>` y, para RC Group: tema claro, Manrope e Inter, la barra
-`NavRcGroup` y el pie `PieRcGroup` (los de la página corporativa). `src/styles/tema-rcgroup.css`
+`NavRcGroup` (con el logotipo horizontal claro; bajo 380 px, la «R» sola) y el pie
+`PieRcGroup`. `src/styles/tema-rcgroup.css`
 redefine los tokens bajo `[data-marca="rcgroup"]`: azul marino, esmeralda (rellenos en el
 700, `#047857`, para que el texto blanco pase 4.5:1) y cian, botones en píldora y la raya
 del eyebrow. Es minimalista: todas las secciones en blanco, separadas por un filete; las
